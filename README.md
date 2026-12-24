@@ -15,7 +15,7 @@ git clone --depth 1 --branch v0.2.0 https://github.com/farlookhq/farlook-java.gi
 mvn -f farlook-java/pom.xml install
 ```
 
-Add `io.farlook:farlook-sdk:0.2.0` to your application's Maven dependencies.
+Add `io.github.farlookhq:farlook-sdk:0.2.0` to your application's Maven dependencies.
 
 ## Connect your workspace
 

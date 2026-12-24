@@ -2,7 +2,7 @@ apply plugin: 'idea'
 apply plugin: 'eclipse'
 apply plugin: 'com.diffplug.spotless'
 
-group = 'io.farlook'
+group = 'io.github.farlookhq'
 version = '0.2.0'
 
 buildscript {
@@ -18,7 +18,7 @@ repositories {
     mavenCentral()
 }
 
-apply plugin: 'java'
+apply plugin: 'java-library'
 apply plugin: 'maven-publish'
 
 sourceCompatibility = JavaVersion.VERSION_11
@@ -33,6 +33,7 @@ tasks.withType(JavaCompile) {
 }
 javadoc {
     options.encoding = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
 }
 
 publishing {
@@ -40,6 +41,27 @@ publishing {
         maven(MavenPublication) {
             artifactId = 'farlook-sdk'
             from components.java
+            pom {
+                name = 'Farlook SDK for Java'
+                description = 'Java client for Farlook web search and extraction.'
+                url = 'https://farlook.dev'
+                licenses {
+                    license {
+                        name = 'Unlicense'
+                        url = 'https://unlicense.org/'
+                    }
+                }
+                scm {
+                    url = 'https://github.com/farlookhq/farlook-java'
+                    connection = 'scm:git:https://github.com/farlookhq/farlook-java.git'
+                }
+                developers {
+                    developer {
+                        name = 'Farlook'
+                        email = 'support@farlook.dev'
+                    }
+                }
+            }
         }
     }
 }
@@ -59,6 +81,11 @@ task javadocJar(type: Jar, dependsOn: javadoc) {
     from javadoc.destinationDir
 }
 
+publishing.publications.maven {
+    artifact sourcesJar
+    artifact javadocJar
+}
+
 artifacts {
     archives sourcesJar
     archives javadocJar
@@ -76,9 +103,9 @@ dependencies {
     implementation "com.google.code.findbugs:jsr305:3.0.2"
     implementation "com.fasterxml.jackson.core:jackson-core:$jackson_version"
     implementation "com.fasterxml.jackson.core:jackson-annotations:$jackson_version"
-    implementation "com.fasterxml.jackson.core:jackson-databind:$jackson_version"
+    api "com.fasterxml.jackson.core:jackson-databind:$jackson_version"
     implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:$jackson_version"
-    implementation "org.openapitools:jackson-databind-nullable:0.2.7"
+    api "org.openapitools:jackson-databind-nullable:0.2.7"
     implementation "jakarta.annotation:jakarta.annotation-api:$jakarta_annotation_version"
     testImplementation "org.junit.jupiter:junit-jupiter-api:$junit_version"
 }
