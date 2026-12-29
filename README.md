@@ -22,7 +22,7 @@ Add this to the `<dependencies>` section of `pom.xml`:
 <dependency>
   <groupId>io.github.farlookhq</groupId>
   <artifactId>farlook-sdk</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
 </dependency>
 ```
 
@@ -71,6 +71,17 @@ class Balance {
 | [Manage jobs](https://farlook.dev/docs/async-jobs) | `jobs` · `job` · `cancelJob` | Status, results or cancellation |
 | [Track delivery](https://farlook.dev/docs/register-webhook) | `registerWebhook` · `webhookStatus` | Webhook delivery status |
 | [Check usage](https://farlook.dev/docs/usage) | `usage` · `logs` | Balance and request history |
+
+## Farlook Data
+
+See the client reference for `dataCategories`, `dataPlatforms`, `dataPlatform`, `dataMethods`, `dataMethod`, `dataCall`. Pass platform and method separately, with the method input as a JSON object.
+
+The [catalog](https://farlook.dev/docs/data) is free to read and filtered by your key's
+permissions (for example `social`). Inspect `available`, `price` and `input_schema`
+before calling a method. Each call returns one page and may spend credits.
+For the next page, keep the input, add `cursor` from `pagination.next_cursor` and
+use a new idempotency key. Reuse a key only for retries of identical input.
+Catalog cursors belong to the original list and filters.
 
 ## Read a past version
 

@@ -894,6 +894,831 @@ public class FarlookApi {
   }
 
   /**
+   * Call a Farlook Data method
+   * Check the scope and availability in GET /v1/data/methods/{platform}/{method}. Only methods marked Available accept live requests. Start allows 50 successful Social requests per workspace per UTC month, including pages. Reuse cursors with the same input. Replays outside the permitted retention period return 409.
+   * @param platform Platform identifier, e.g. twitter. (required)
+   * @param method Method identifier, e.g. profile. (required)
+   * @param requestBody  (required)
+   * @param idempotencyKey Use a unique key per logical operation and reuse it for retries with identical input. (optional)
+   * @return Map&lt;String, Object&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public Map<String, Object> dataCall(@javax.annotation.Nonnull String platform, @javax.annotation.Nonnull String method, @javax.annotation.Nonnull Map<String, Object> requestBody, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+    return dataCall(platform, method, requestBody, idempotencyKey, null);
+  }
+
+  /**
+   * Call a Farlook Data method
+   * Check the scope and availability in GET /v1/data/methods/{platform}/{method}. Only methods marked Available accept live requests. Start allows 50 successful Social requests per workspace per UTC month, including pages. Reuse cursors with the same input. Replays outside the permitted retention period return 409.
+   * @param platform Platform identifier, e.g. twitter. (required)
+   * @param method Method identifier, e.g. profile. (required)
+   * @param requestBody  (required)
+   * @param idempotencyKey Use a unique key per logical operation and reuse it for retries with identical input. (optional)
+   * @param headers Optional headers to include in the request
+   * @return Map&lt;String, Object&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public Map<String, Object> dataCall(@javax.annotation.Nonnull String platform, @javax.annotation.Nonnull String method, @javax.annotation.Nonnull Map<String, Object> requestBody, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
+    ApiResponse<Map<String, Object>> localVarResponse = dataCallWithHttpInfo(platform, method, requestBody, idempotencyKey, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Call a Farlook Data method
+   * Check the scope and availability in GET /v1/data/methods/{platform}/{method}. Only methods marked Available accept live requests. Start allows 50 successful Social requests per workspace per UTC month, including pages. Reuse cursors with the same input. Replays outside the permitted retention period return 409.
+   * @param platform Platform identifier, e.g. twitter. (required)
+   * @param method Method identifier, e.g. profile. (required)
+   * @param requestBody  (required)
+   * @param idempotencyKey Use a unique key per logical operation and reuse it for retries with identical input. (optional)
+   * @return ApiResponse&lt;Map&lt;String, Object&gt;&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Map<String, Object>> dataCallWithHttpInfo(@javax.annotation.Nonnull String platform, @javax.annotation.Nonnull String method, @javax.annotation.Nonnull Map<String, Object> requestBody, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+    return dataCallWithHttpInfo(platform, method, requestBody, idempotencyKey, null);
+  }
+
+  /**
+   * Call a Farlook Data method
+   * Check the scope and availability in GET /v1/data/methods/{platform}/{method}. Only methods marked Available accept live requests. Start allows 50 successful Social requests per workspace per UTC month, including pages. Reuse cursors with the same input. Replays outside the permitted retention period return 409.
+   * @param platform Platform identifier, e.g. twitter. (required)
+   * @param method Method identifier, e.g. profile. (required)
+   * @param requestBody  (required)
+   * @param idempotencyKey Use a unique key per logical operation and reuse it for retries with identical input. (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Map&lt;String, Object&gt;&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Map<String, Object>> dataCallWithHttpInfo(@javax.annotation.Nonnull String platform, @javax.annotation.Nonnull String method, @javax.annotation.Nonnull Map<String, Object> requestBody, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = dataCallRequestBuilder(platform, method, requestBody, idempotencyKey, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("dataCall", localVarResponse);
+        }
+        if (localVarResponse.body() == null) {
+          return new ApiResponse<Map<String, Object>>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+
+
+        String responseBody = new String(localVarResponse.body().readAllBytes());
+        Map<String, Object> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Map<String, Object>>() {});
+
+        localVarResponse.body().close();
+
+        return new ApiResponse<Map<String, Object>>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder dataCallRequestBuilder(@javax.annotation.Nonnull String platform, @javax.annotation.Nonnull String method, @javax.annotation.Nonnull Map<String, Object> requestBody, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'platform' is set
+    if (platform == null || !platform.matches("[a-z][a-z0-9_]{0,39}")) {
+      throw new ApiException(400, "Invalid Data platform when calling dataCall");
+    }
+    // verify the required parameter 'method' is set
+    if (method == null || !method.matches("[a-z][a-z0-9_]{0,79}")) {
+      throw new ApiException(400, "Invalid Data method when calling dataCall");
+    }
+    // verify the required parameter 'requestBody' is set
+    if (requestBody == null) {
+      throw new ApiException(400, "Missing the required parameter 'requestBody' when calling dataCall");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/v1/data/{platform}/{method}"
+        .replace("{platform}", ApiClient.urlEncode(platform.toString()))
+        .replace("{method}", ApiClient.urlEncode(method.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
+    }
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(requestBody);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Read Data categories
+   * List the categories visible to this key. Filter by category, platform or search text.
+   * @param category Catalog category. (optional)
+   * @param platform Catalog platform. (optional)
+   * @param q Catalog q. (optional)
+   * @param limit Catalog limit. (optional)
+   * @param cursor Catalog cursor. (optional)
+   * @return Map&lt;String, Object&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public Map<String, Object> dataCategories(@javax.annotation.Nullable String category, @javax.annotation.Nullable String platform, @javax.annotation.Nullable String q, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String cursor) throws ApiException {
+    return dataCategories(category, platform, q, limit, cursor, null);
+  }
+
+  /**
+   * Read Data categories
+   * List the categories visible to this key. Filter by category, platform or search text.
+   * @param category Catalog category. (optional)
+   * @param platform Catalog platform. (optional)
+   * @param q Catalog q. (optional)
+   * @param limit Catalog limit. (optional)
+   * @param cursor Catalog cursor. (optional)
+   * @param headers Optional headers to include in the request
+   * @return Map&lt;String, Object&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public Map<String, Object> dataCategories(@javax.annotation.Nullable String category, @javax.annotation.Nullable String platform, @javax.annotation.Nullable String q, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
+    ApiResponse<Map<String, Object>> localVarResponse = dataCategoriesWithHttpInfo(category, platform, q, limit, cursor, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Read Data categories
+   * List the categories visible to this key. Filter by category, platform or search text.
+   * @param category Catalog category. (optional)
+   * @param platform Catalog platform. (optional)
+   * @param q Catalog q. (optional)
+   * @param limit Catalog limit. (optional)
+   * @param cursor Catalog cursor. (optional)
+   * @return ApiResponse&lt;Map&lt;String, Object&gt;&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Map<String, Object>> dataCategoriesWithHttpInfo(@javax.annotation.Nullable String category, @javax.annotation.Nullable String platform, @javax.annotation.Nullable String q, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String cursor) throws ApiException {
+    return dataCategoriesWithHttpInfo(category, platform, q, limit, cursor, null);
+  }
+
+  /**
+   * Read Data categories
+   * List the categories visible to this key. Filter by category, platform or search text.
+   * @param category Catalog category. (optional)
+   * @param platform Catalog platform. (optional)
+   * @param q Catalog q. (optional)
+   * @param limit Catalog limit. (optional)
+   * @param cursor Catalog cursor. (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Map&lt;String, Object&gt;&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Map<String, Object>> dataCategoriesWithHttpInfo(@javax.annotation.Nullable String category, @javax.annotation.Nullable String platform, @javax.annotation.Nullable String q, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = dataCategoriesRequestBuilder(category, platform, q, limit, cursor, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("dataCategories", localVarResponse);
+        }
+        if (localVarResponse.body() == null) {
+          return new ApiResponse<Map<String, Object>>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+
+
+        String responseBody = new String(localVarResponse.body().readAllBytes());
+        Map<String, Object> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Map<String, Object>>() {});
+
+        localVarResponse.body().close();
+
+        return new ApiResponse<Map<String, Object>>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder dataCategoriesRequestBuilder(@javax.annotation.Nullable String category, @javax.annotation.Nullable String platform, @javax.annotation.Nullable String q, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/v1/data/categories";
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "category";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("category", category));
+    localVarQueryParameterBaseName = "platform";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("platform", platform));
+    localVarQueryParameterBaseName = "q";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("q", q));
+    localVarQueryParameterBaseName = "limit";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("limit", limit));
+    localVarQueryParameterBaseName = "cursor";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("cursor", cursor));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Read Data method
+   * Inspect the input and output schemas, page price, limits and examples for one method.
+   * @param platform Platform identifier. (required)
+   * @param method Method identifier. (required)
+   * @return Map&lt;String, Object&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public Map<String, Object> dataMethod(@javax.annotation.Nonnull String platform, @javax.annotation.Nonnull String method) throws ApiException {
+    return dataMethod(platform, method, null);
+  }
+
+  /**
+   * Read Data method
+   * Inspect the input and output schemas, page price, limits and examples for one method.
+   * @param platform Platform identifier. (required)
+   * @param method Method identifier. (required)
+   * @param headers Optional headers to include in the request
+   * @return Map&lt;String, Object&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public Map<String, Object> dataMethod(@javax.annotation.Nonnull String platform, @javax.annotation.Nonnull String method, Map<String, String> headers) throws ApiException {
+    ApiResponse<Map<String, Object>> localVarResponse = dataMethodWithHttpInfo(platform, method, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Read Data method
+   * Inspect the input and output schemas, page price, limits and examples for one method.
+   * @param platform Platform identifier. (required)
+   * @param method Method identifier. (required)
+   * @return ApiResponse&lt;Map&lt;String, Object&gt;&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Map<String, Object>> dataMethodWithHttpInfo(@javax.annotation.Nonnull String platform, @javax.annotation.Nonnull String method) throws ApiException {
+    return dataMethodWithHttpInfo(platform, method, null);
+  }
+
+  /**
+   * Read Data method
+   * Inspect the input and output schemas, page price, limits and examples for one method.
+   * @param platform Platform identifier. (required)
+   * @param method Method identifier. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Map&lt;String, Object&gt;&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Map<String, Object>> dataMethodWithHttpInfo(@javax.annotation.Nonnull String platform, @javax.annotation.Nonnull String method, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = dataMethodRequestBuilder(platform, method, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("dataMethod", localVarResponse);
+        }
+        if (localVarResponse.body() == null) {
+          return new ApiResponse<Map<String, Object>>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+
+
+        String responseBody = new String(localVarResponse.body().readAllBytes());
+        Map<String, Object> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Map<String, Object>>() {});
+
+        localVarResponse.body().close();
+
+        return new ApiResponse<Map<String, Object>>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder dataMethodRequestBuilder(@javax.annotation.Nonnull String platform, @javax.annotation.Nonnull String method, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'platform' is set
+    if (platform == null || !platform.matches("[a-z][a-z0-9_]{0,39}")) {
+      throw new ApiException(400, "Invalid Data platform when calling dataMethod");
+    }
+    // verify the required parameter 'method' is set
+    if (method == null || !method.matches("[a-z][a-z0-9_]{0,79}")) {
+      throw new ApiException(400, "Invalid Data method when calling dataMethod");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/v1/data/methods/{platform}/{method}"
+        .replace("{platform}", ApiClient.urlEncode(platform.toString()))
+        .replace("{method}", ApiClient.urlEncode(method.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Read Data methods
+   * Browse method IDs, prices and delivery status. Planned Social schemas may change before release and have no published price. Only verified entries are available.
+   * @param category Catalog category. (optional)
+   * @param platform Catalog platform. (optional)
+   * @param q Catalog q. (optional)
+   * @param limit Catalog limit. (optional)
+   * @param cursor Catalog cursor. (optional)
+   * @return Map&lt;String, Object&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public Map<String, Object> dataMethods(@javax.annotation.Nullable String category, @javax.annotation.Nullable String platform, @javax.annotation.Nullable String q, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String cursor) throws ApiException {
+    return dataMethods(category, platform, q, limit, cursor, null);
+  }
+
+  /**
+   * Read Data methods
+   * Browse method IDs, prices and delivery status. Planned Social schemas may change before release and have no published price. Only verified entries are available.
+   * @param category Catalog category. (optional)
+   * @param platform Catalog platform. (optional)
+   * @param q Catalog q. (optional)
+   * @param limit Catalog limit. (optional)
+   * @param cursor Catalog cursor. (optional)
+   * @param headers Optional headers to include in the request
+   * @return Map&lt;String, Object&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public Map<String, Object> dataMethods(@javax.annotation.Nullable String category, @javax.annotation.Nullable String platform, @javax.annotation.Nullable String q, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
+    ApiResponse<Map<String, Object>> localVarResponse = dataMethodsWithHttpInfo(category, platform, q, limit, cursor, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Read Data methods
+   * Browse method IDs, prices and delivery status. Planned Social schemas may change before release and have no published price. Only verified entries are available.
+   * @param category Catalog category. (optional)
+   * @param platform Catalog platform. (optional)
+   * @param q Catalog q. (optional)
+   * @param limit Catalog limit. (optional)
+   * @param cursor Catalog cursor. (optional)
+   * @return ApiResponse&lt;Map&lt;String, Object&gt;&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Map<String, Object>> dataMethodsWithHttpInfo(@javax.annotation.Nullable String category, @javax.annotation.Nullable String platform, @javax.annotation.Nullable String q, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String cursor) throws ApiException {
+    return dataMethodsWithHttpInfo(category, platform, q, limit, cursor, null);
+  }
+
+  /**
+   * Read Data methods
+   * Browse method IDs, prices and delivery status. Planned Social schemas may change before release and have no published price. Only verified entries are available.
+   * @param category Catalog category. (optional)
+   * @param platform Catalog platform. (optional)
+   * @param q Catalog q. (optional)
+   * @param limit Catalog limit. (optional)
+   * @param cursor Catalog cursor. (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Map&lt;String, Object&gt;&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Map<String, Object>> dataMethodsWithHttpInfo(@javax.annotation.Nullable String category, @javax.annotation.Nullable String platform, @javax.annotation.Nullable String q, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = dataMethodsRequestBuilder(category, platform, q, limit, cursor, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("dataMethods", localVarResponse);
+        }
+        if (localVarResponse.body() == null) {
+          return new ApiResponse<Map<String, Object>>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+
+
+        String responseBody = new String(localVarResponse.body().readAllBytes());
+        Map<String, Object> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Map<String, Object>>() {});
+
+        localVarResponse.body().close();
+
+        return new ApiResponse<Map<String, Object>>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder dataMethodsRequestBuilder(@javax.annotation.Nullable String category, @javax.annotation.Nullable String platform, @javax.annotation.Nullable String q, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/v1/data/methods";
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "category";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("category", category));
+    localVarQueryParameterBaseName = "platform";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("platform", platform));
+    localVarQueryParameterBaseName = "q";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("q", q));
+    localVarQueryParameterBaseName = "limit";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("limit", limit));
+    localVarQueryParameterBaseName = "cursor";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("cursor", cursor));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Read Data platform
+   * Look up a platform and its category identifiers. Use the platform filter to list its methods.
+   * @param platform Platform identifier. (required)
+   * @return Map&lt;String, Object&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public Map<String, Object> dataPlatform(@javax.annotation.Nonnull String platform) throws ApiException {
+    return dataPlatform(platform, null);
+  }
+
+  /**
+   * Read Data platform
+   * Look up a platform and its category identifiers. Use the platform filter to list its methods.
+   * @param platform Platform identifier. (required)
+   * @param headers Optional headers to include in the request
+   * @return Map&lt;String, Object&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public Map<String, Object> dataPlatform(@javax.annotation.Nonnull String platform, Map<String, String> headers) throws ApiException {
+    ApiResponse<Map<String, Object>> localVarResponse = dataPlatformWithHttpInfo(platform, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Read Data platform
+   * Look up a platform and its category identifiers. Use the platform filter to list its methods.
+   * @param platform Platform identifier. (required)
+   * @return ApiResponse&lt;Map&lt;String, Object&gt;&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Map<String, Object>> dataPlatformWithHttpInfo(@javax.annotation.Nonnull String platform) throws ApiException {
+    return dataPlatformWithHttpInfo(platform, null);
+  }
+
+  /**
+   * Read Data platform
+   * Look up a platform and its category identifiers. Use the platform filter to list its methods.
+   * @param platform Platform identifier. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Map&lt;String, Object&gt;&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Map<String, Object>> dataPlatformWithHttpInfo(@javax.annotation.Nonnull String platform, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = dataPlatformRequestBuilder(platform, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("dataPlatform", localVarResponse);
+        }
+        if (localVarResponse.body() == null) {
+          return new ApiResponse<Map<String, Object>>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+
+
+        String responseBody = new String(localVarResponse.body().readAllBytes());
+        Map<String, Object> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Map<String, Object>>() {});
+
+        localVarResponse.body().close();
+
+        return new ApiResponse<Map<String, Object>>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder dataPlatformRequestBuilder(@javax.annotation.Nonnull String platform, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'platform' is set
+    if (platform == null || !platform.matches("[a-z][a-z0-9_]{0,39}")) {
+      throw new ApiException(400, "Invalid Data platform when calling dataPlatform");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/v1/data/platforms/{platform}"
+        .replace("{platform}", ApiClient.urlEncode(platform.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Read Data platforms
+   * Find platforms by name or identifier.
+   * @param category Catalog category. (optional)
+   * @param platform Catalog platform. (optional)
+   * @param q Catalog q. (optional)
+   * @param limit Catalog limit. (optional)
+   * @param cursor Catalog cursor. (optional)
+   * @return Map&lt;String, Object&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public Map<String, Object> dataPlatforms(@javax.annotation.Nullable String category, @javax.annotation.Nullable String platform, @javax.annotation.Nullable String q, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String cursor) throws ApiException {
+    return dataPlatforms(category, platform, q, limit, cursor, null);
+  }
+
+  /**
+   * Read Data platforms
+   * Find platforms by name or identifier.
+   * @param category Catalog category. (optional)
+   * @param platform Catalog platform. (optional)
+   * @param q Catalog q. (optional)
+   * @param limit Catalog limit. (optional)
+   * @param cursor Catalog cursor. (optional)
+   * @param headers Optional headers to include in the request
+   * @return Map&lt;String, Object&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public Map<String, Object> dataPlatforms(@javax.annotation.Nullable String category, @javax.annotation.Nullable String platform, @javax.annotation.Nullable String q, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
+    ApiResponse<Map<String, Object>> localVarResponse = dataPlatformsWithHttpInfo(category, platform, q, limit, cursor, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Read Data platforms
+   * Find platforms by name or identifier.
+   * @param category Catalog category. (optional)
+   * @param platform Catalog platform. (optional)
+   * @param q Catalog q. (optional)
+   * @param limit Catalog limit. (optional)
+   * @param cursor Catalog cursor. (optional)
+   * @return ApiResponse&lt;Map&lt;String, Object&gt;&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Map<String, Object>> dataPlatformsWithHttpInfo(@javax.annotation.Nullable String category, @javax.annotation.Nullable String platform, @javax.annotation.Nullable String q, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String cursor) throws ApiException {
+    return dataPlatformsWithHttpInfo(category, platform, q, limit, cursor, null);
+  }
+
+  /**
+   * Read Data platforms
+   * Find platforms by name or identifier.
+   * @param category Catalog category. (optional)
+   * @param platform Catalog platform. (optional)
+   * @param q Catalog q. (optional)
+   * @param limit Catalog limit. (optional)
+   * @param cursor Catalog cursor. (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Map&lt;String, Object&gt;&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Map<String, Object>> dataPlatformsWithHttpInfo(@javax.annotation.Nullable String category, @javax.annotation.Nullable String platform, @javax.annotation.Nullable String q, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = dataPlatformsRequestBuilder(category, platform, q, limit, cursor, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("dataPlatforms", localVarResponse);
+        }
+        if (localVarResponse.body() == null) {
+          return new ApiResponse<Map<String, Object>>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+
+
+        String responseBody = new String(localVarResponse.body().readAllBytes());
+        Map<String, Object> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Map<String, Object>>() {});
+
+        localVarResponse.body().close();
+
+        return new ApiResponse<Map<String, Object>>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder dataPlatformsRequestBuilder(@javax.annotation.Nullable String category, @javax.annotation.Nullable String platform, @javax.annotation.Nullable String q, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/v1/data/platforms";
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "category";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("category", category));
+    localVarQueryParameterBaseName = "platform";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("platform", platform));
+    localVarQueryParameterBaseName = "q";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("q", q));
+    localVarQueryParameterBaseName = "limit";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("limit", limit));
+    localVarQueryParameterBaseName = "cursor";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("cursor", cursor));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
    * Turn a page into readable content
    * Extracts a public page or supported document, including PDFs with a text layer. A configured renderer can retry dynamic pages. Optional schema requests structured JSON after extraction. Browser actions and OCR are unavailable. Set snapshotAsOf for archive-only extraction with optional summary and highlights. All plans use the same credit rates. The maximum cost is reserved upfront. Missing pages are free. Local fallbacks have no AI surcharge. See usage.credits for the final cost.
    * @param extractRequest  (required)

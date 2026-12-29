@@ -16,6 +16,18 @@ All URIs are relative to *https://farlook.invalid*
 | [**crawlWithHttpInfo**](FarlookApi.md#crawlWithHttpInfo) | **POST** /v1/crawl | Read a bounded set of site pages |
 | [**createMonitor**](FarlookApi.md#createMonitor) | **POST** /v1/monitors | Schedule page or site checks |
 | [**createMonitorWithHttpInfo**](FarlookApi.md#createMonitorWithHttpInfo) | **POST** /v1/monitors | Schedule page or site checks |
+| [**dataCall**](FarlookApi.md#dataCall) | **POST** /v1/data/{platform}/{method} | Call a Farlook Data method |
+| [**dataCallWithHttpInfo**](FarlookApi.md#dataCallWithHttpInfo) | **POST** /v1/data/{platform}/{method} | Call a Farlook Data method |
+| [**dataCategories**](FarlookApi.md#dataCategories) | **GET** /v1/data/categories | Read Data categories |
+| [**dataCategoriesWithHttpInfo**](FarlookApi.md#dataCategoriesWithHttpInfo) | **GET** /v1/data/categories | Read Data categories |
+| [**dataMethod**](FarlookApi.md#dataMethod) | **GET** /v1/data/methods/{platform}/{method} | Read Data method |
+| [**dataMethodWithHttpInfo**](FarlookApi.md#dataMethodWithHttpInfo) | **GET** /v1/data/methods/{platform}/{method} | Read Data method |
+| [**dataMethods**](FarlookApi.md#dataMethods) | **GET** /v1/data/methods | Read Data methods |
+| [**dataMethodsWithHttpInfo**](FarlookApi.md#dataMethodsWithHttpInfo) | **GET** /v1/data/methods | Read Data methods |
+| [**dataPlatform**](FarlookApi.md#dataPlatform) | **GET** /v1/data/platforms/{platform} | Read Data platform |
+| [**dataPlatformWithHttpInfo**](FarlookApi.md#dataPlatformWithHttpInfo) | **GET** /v1/data/platforms/{platform} | Read Data platform |
+| [**dataPlatforms**](FarlookApi.md#dataPlatforms) | **GET** /v1/data/platforms | Read Data platforms |
+| [**dataPlatformsWithHttpInfo**](FarlookApi.md#dataPlatformsWithHttpInfo) | **GET** /v1/data/platforms | Read Data platforms |
 | [**extract**](FarlookApi.md#extract) | **POST** /v1/extract | Turn a page into readable content |
 | [**extractWithHttpInfo**](FarlookApi.md#extractWithHttpInfo) | **POST** /v1/extract | Turn a page into readable content |
 | [**getMonitor**](FarlookApi.md#getMonitor) | **GET** /v1/monitors/{id} | Inspect a monitor and its pages |
@@ -1039,6 +1051,1054 @@ ApiResponse<[**CreateMonitor201Response**](CreateMonitor201Response.md)>
 | **200** | Existing schedule |  -  |
 
 
+## dataCall
+
+> Map<String, Object> dataCall(platform, method, requestBody, idempotencyKey)
+
+Call a Farlook Data method
+
+Check the scope and availability in GET /v1/data/methods/{platform}/{method}. Only methods marked Available accept live requests. Start allows 50 successful Social requests per workspace per UTC month, including pages. Reuse cursors with the same input. Replays outside the permitted retention period return 409.
+
+### Example
+
+```java
+// Import classes:
+import io.farlook.ApiClient;
+import io.farlook.ApiException;
+import io.farlook.Configuration;
+import io.farlook.auth.*;
+import io.farlook.models.*;
+import io.farlook.api.FarlookApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://farlook.invalid");
+
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        FarlookApi apiInstance = new FarlookApi(defaultClient);
+        String platform = "platform_example"; // String | Platform identifier, e.g. twitter.
+        String method = "method_example"; // String | Method identifier, e.g. profile.
+        Map<String, Object> requestBody = {"username":"example"}; // Map<String, Object> |
+        String idempotencyKey = "idempotencyKey_example"; // String | Use a unique key per logical operation and reuse it for retries with identical input.
+        try {
+            Map<String, Object> result = apiInstance.dataCall(platform, method, requestBody, idempotencyKey);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling FarlookApi#dataCall");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**| Platform identifier, e.g. twitter. | |
+| **method** | **String**| Method identifier, e.g. profile. | |
+| **requestBody** | [**Map&lt;String, Object&gt;**](Object.md)|  | |
+| **idempotencyKey** | **String**| Use a unique key per logical operation and reuse it for retries with identical input. | [optional] |
+
+### Return type
+
+**Map&lt;String, Object&gt;**
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing, invalid, expired or revoked API key |  -  |
+| **403** | Insufficient scope |  -  |
+| **404** | Resource not found in this workspace |  -  |
+| **409** | Idempotency conflict |  -  |
+| **402** | Insufficient credits |  -  |
+| **429** | Workspace request or active-job limit exceeded; retry after Retry-After seconds |  -  |
+| **500** | Request failed |  -  |
+| **502** | Upstream service failed |  -  |
+| **503** | Service not configured or temporarily unavailable; no work accepted |  -  |
+
+## dataCallWithHttpInfo
+
+> ApiResponse<Map<String, Object>> dataCall dataCallWithHttpInfo(platform, method, requestBody, idempotencyKey)
+
+Call a Farlook Data method
+
+Check the scope and availability in GET /v1/data/methods/{platform}/{method}. Only methods marked Available accept live requests. Start allows 50 successful Social requests per workspace per UTC month, including pages. Reuse cursors with the same input. Replays outside the permitted retention period return 409.
+
+### Example
+
+```java
+// Import classes:
+import io.farlook.ApiClient;
+import io.farlook.ApiException;
+import io.farlook.ApiResponse;
+import io.farlook.Configuration;
+import io.farlook.auth.*;
+import io.farlook.models.*;
+import io.farlook.api.FarlookApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://farlook.invalid");
+
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        FarlookApi apiInstance = new FarlookApi(defaultClient);
+        String platform = "platform_example"; // String | Platform identifier, e.g. twitter.
+        String method = "method_example"; // String | Method identifier, e.g. profile.
+        Map<String, Object> requestBody = {"username":"example"}; // Map<String, Object> |
+        String idempotencyKey = "idempotencyKey_example"; // String | Use a unique key per logical operation and reuse it for retries with identical input.
+        try {
+            ApiResponse<Map<String, Object>> response = apiInstance.dataCallWithHttpInfo(platform, method, requestBody, idempotencyKey);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling FarlookApi#dataCall");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**| Platform identifier, e.g. twitter. | |
+| **method** | **String**| Method identifier, e.g. profile. | |
+| **requestBody** | [**Map&lt;String, Object&gt;**](Object.md)|  | |
+| **idempotencyKey** | **String**| Use a unique key per logical operation and reuse it for retries with identical input. | [optional] |
+
+### Return type
+
+ApiResponse<**Map&lt;String, Object&gt;**>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing, invalid, expired or revoked API key |  -  |
+| **403** | Insufficient scope |  -  |
+| **404** | Resource not found in this workspace |  -  |
+| **409** | Idempotency conflict |  -  |
+| **402** | Insufficient credits |  -  |
+| **429** | Workspace request or active-job limit exceeded; retry after Retry-After seconds |  -  |
+| **500** | Request failed |  -  |
+| **502** | Upstream service failed |  -  |
+| **503** | Service not configured or temporarily unavailable; no work accepted |  -  |
+
+
+## dataCategories
+
+> Map<String, Object> dataCategories(category, platform, q, limit, cursor)
+
+Read Data categories
+
+List the categories visible to this key. Filter by category, platform or search text.
+
+### Example
+
+```java
+// Import classes:
+import io.farlook.ApiClient;
+import io.farlook.ApiException;
+import io.farlook.Configuration;
+import io.farlook.auth.*;
+import io.farlook.models.*;
+import io.farlook.api.FarlookApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://farlook.invalid");
+
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        FarlookApi apiInstance = new FarlookApi(defaultClient);
+        String category = "category_example"; // String | Catalog category.
+        String platform = "platform_example"; // String | Catalog platform.
+        String q = "q_example"; // String | Catalog q.
+        Integer limit = 56; // Integer | Catalog limit.
+        String cursor = "cursor_example"; // String | Catalog cursor.
+        try {
+            Map<String, Object> result = apiInstance.dataCategories(category, platform, q, limit, cursor);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling FarlookApi#dataCategories");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **category** | **String**| Catalog category. | [optional] |
+| **platform** | **String**| Catalog platform. | [optional] |
+| **q** | **String**| Catalog q. | [optional] |
+| **limit** | **Integer**| Catalog limit. | [optional] |
+| **cursor** | **String**| Catalog cursor. | [optional] |
+
+### Return type
+
+**Map&lt;String, Object&gt;**
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing, invalid, expired or revoked API key |  -  |
+| **403** | Insufficient scope |  -  |
+| **404** | Resource not found in this workspace |  -  |
+| **409** | Idempotency conflict |  -  |
+| **402** | Insufficient credits |  -  |
+| **429** | Workspace request or active-job limit exceeded; retry after Retry-After seconds |  -  |
+| **500** | Request failed |  -  |
+| **502** | Upstream service failed |  -  |
+| **503** | Service not configured or temporarily unavailable; no work accepted |  -  |
+
+## dataCategoriesWithHttpInfo
+
+> ApiResponse<Map<String, Object>> dataCategories dataCategoriesWithHttpInfo(category, platform, q, limit, cursor)
+
+Read Data categories
+
+List the categories visible to this key. Filter by category, platform or search text.
+
+### Example
+
+```java
+// Import classes:
+import io.farlook.ApiClient;
+import io.farlook.ApiException;
+import io.farlook.ApiResponse;
+import io.farlook.Configuration;
+import io.farlook.auth.*;
+import io.farlook.models.*;
+import io.farlook.api.FarlookApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://farlook.invalid");
+
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        FarlookApi apiInstance = new FarlookApi(defaultClient);
+        String category = "category_example"; // String | Catalog category.
+        String platform = "platform_example"; // String | Catalog platform.
+        String q = "q_example"; // String | Catalog q.
+        Integer limit = 56; // Integer | Catalog limit.
+        String cursor = "cursor_example"; // String | Catalog cursor.
+        try {
+            ApiResponse<Map<String, Object>> response = apiInstance.dataCategoriesWithHttpInfo(category, platform, q, limit, cursor);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling FarlookApi#dataCategories");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **category** | **String**| Catalog category. | [optional] |
+| **platform** | **String**| Catalog platform. | [optional] |
+| **q** | **String**| Catalog q. | [optional] |
+| **limit** | **Integer**| Catalog limit. | [optional] |
+| **cursor** | **String**| Catalog cursor. | [optional] |
+
+### Return type
+
+ApiResponse<**Map&lt;String, Object&gt;**>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing, invalid, expired or revoked API key |  -  |
+| **403** | Insufficient scope |  -  |
+| **404** | Resource not found in this workspace |  -  |
+| **409** | Idempotency conflict |  -  |
+| **402** | Insufficient credits |  -  |
+| **429** | Workspace request or active-job limit exceeded; retry after Retry-After seconds |  -  |
+| **500** | Request failed |  -  |
+| **502** | Upstream service failed |  -  |
+| **503** | Service not configured or temporarily unavailable; no work accepted |  -  |
+
+
+## dataMethod
+
+> Map<String, Object> dataMethod(platform, method)
+
+Read Data method
+
+Inspect the input and output schemas, page price, limits and examples for one method.
+
+### Example
+
+```java
+// Import classes:
+import io.farlook.ApiClient;
+import io.farlook.ApiException;
+import io.farlook.Configuration;
+import io.farlook.auth.*;
+import io.farlook.models.*;
+import io.farlook.api.FarlookApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://farlook.invalid");
+
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        FarlookApi apiInstance = new FarlookApi(defaultClient);
+        String platform = "platform_example"; // String | Platform identifier.
+        String method = "method_example"; // String | Method identifier.
+        try {
+            Map<String, Object> result = apiInstance.dataMethod(platform, method);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling FarlookApi#dataMethod");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**| Platform identifier. | |
+| **method** | **String**| Method identifier. | |
+
+### Return type
+
+**Map&lt;String, Object&gt;**
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing, invalid, expired or revoked API key |  -  |
+| **403** | Insufficient scope |  -  |
+| **404** | Resource not found in this workspace |  -  |
+| **409** | Idempotency conflict |  -  |
+| **402** | Insufficient credits |  -  |
+| **429** | Workspace request or active-job limit exceeded; retry after Retry-After seconds |  -  |
+| **500** | Request failed |  -  |
+| **502** | Upstream service failed |  -  |
+| **503** | Service not configured or temporarily unavailable; no work accepted |  -  |
+
+## dataMethodWithHttpInfo
+
+> ApiResponse<Map<String, Object>> dataMethod dataMethodWithHttpInfo(platform, method)
+
+Read Data method
+
+Inspect the input and output schemas, page price, limits and examples for one method.
+
+### Example
+
+```java
+// Import classes:
+import io.farlook.ApiClient;
+import io.farlook.ApiException;
+import io.farlook.ApiResponse;
+import io.farlook.Configuration;
+import io.farlook.auth.*;
+import io.farlook.models.*;
+import io.farlook.api.FarlookApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://farlook.invalid");
+
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        FarlookApi apiInstance = new FarlookApi(defaultClient);
+        String platform = "platform_example"; // String | Platform identifier.
+        String method = "method_example"; // String | Method identifier.
+        try {
+            ApiResponse<Map<String, Object>> response = apiInstance.dataMethodWithHttpInfo(platform, method);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling FarlookApi#dataMethod");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**| Platform identifier. | |
+| **method** | **String**| Method identifier. | |
+
+### Return type
+
+ApiResponse<**Map&lt;String, Object&gt;**>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing, invalid, expired or revoked API key |  -  |
+| **403** | Insufficient scope |  -  |
+| **404** | Resource not found in this workspace |  -  |
+| **409** | Idempotency conflict |  -  |
+| **402** | Insufficient credits |  -  |
+| **429** | Workspace request or active-job limit exceeded; retry after Retry-After seconds |  -  |
+| **500** | Request failed |  -  |
+| **502** | Upstream service failed |  -  |
+| **503** | Service not configured or temporarily unavailable; no work accepted |  -  |
+
+
+## dataMethods
+
+> Map<String, Object> dataMethods(category, platform, q, limit, cursor)
+
+Read Data methods
+
+Browse method IDs, prices and delivery status. Planned Social schemas may change before release and have no published price. Only verified entries are available.
+
+### Example
+
+```java
+// Import classes:
+import io.farlook.ApiClient;
+import io.farlook.ApiException;
+import io.farlook.Configuration;
+import io.farlook.auth.*;
+import io.farlook.models.*;
+import io.farlook.api.FarlookApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://farlook.invalid");
+
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        FarlookApi apiInstance = new FarlookApi(defaultClient);
+        String category = "category_example"; // String | Catalog category.
+        String platform = "platform_example"; // String | Catalog platform.
+        String q = "q_example"; // String | Catalog q.
+        Integer limit = 56; // Integer | Catalog limit.
+        String cursor = "cursor_example"; // String | Catalog cursor.
+        try {
+            Map<String, Object> result = apiInstance.dataMethods(category, platform, q, limit, cursor);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling FarlookApi#dataMethods");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **category** | **String**| Catalog category. | [optional] |
+| **platform** | **String**| Catalog platform. | [optional] |
+| **q** | **String**| Catalog q. | [optional] |
+| **limit** | **Integer**| Catalog limit. | [optional] |
+| **cursor** | **String**| Catalog cursor. | [optional] |
+
+### Return type
+
+**Map&lt;String, Object&gt;**
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing, invalid, expired or revoked API key |  -  |
+| **403** | Insufficient scope |  -  |
+| **404** | Resource not found in this workspace |  -  |
+| **409** | Idempotency conflict |  -  |
+| **402** | Insufficient credits |  -  |
+| **429** | Workspace request or active-job limit exceeded; retry after Retry-After seconds |  -  |
+| **500** | Request failed |  -  |
+| **502** | Upstream service failed |  -  |
+| **503** | Service not configured or temporarily unavailable; no work accepted |  -  |
+
+## dataMethodsWithHttpInfo
+
+> ApiResponse<Map<String, Object>> dataMethods dataMethodsWithHttpInfo(category, platform, q, limit, cursor)
+
+Read Data methods
+
+Browse method IDs, prices and delivery status. Planned Social schemas may change before release and have no published price. Only verified entries are available.
+
+### Example
+
+```java
+// Import classes:
+import io.farlook.ApiClient;
+import io.farlook.ApiException;
+import io.farlook.ApiResponse;
+import io.farlook.Configuration;
+import io.farlook.auth.*;
+import io.farlook.models.*;
+import io.farlook.api.FarlookApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://farlook.invalid");
+
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        FarlookApi apiInstance = new FarlookApi(defaultClient);
+        String category = "category_example"; // String | Catalog category.
+        String platform = "platform_example"; // String | Catalog platform.
+        String q = "q_example"; // String | Catalog q.
+        Integer limit = 56; // Integer | Catalog limit.
+        String cursor = "cursor_example"; // String | Catalog cursor.
+        try {
+            ApiResponse<Map<String, Object>> response = apiInstance.dataMethodsWithHttpInfo(category, platform, q, limit, cursor);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling FarlookApi#dataMethods");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **category** | **String**| Catalog category. | [optional] |
+| **platform** | **String**| Catalog platform. | [optional] |
+| **q** | **String**| Catalog q. | [optional] |
+| **limit** | **Integer**| Catalog limit. | [optional] |
+| **cursor** | **String**| Catalog cursor. | [optional] |
+
+### Return type
+
+ApiResponse<**Map&lt;String, Object&gt;**>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing, invalid, expired or revoked API key |  -  |
+| **403** | Insufficient scope |  -  |
+| **404** | Resource not found in this workspace |  -  |
+| **409** | Idempotency conflict |  -  |
+| **402** | Insufficient credits |  -  |
+| **429** | Workspace request or active-job limit exceeded; retry after Retry-After seconds |  -  |
+| **500** | Request failed |  -  |
+| **502** | Upstream service failed |  -  |
+| **503** | Service not configured or temporarily unavailable; no work accepted |  -  |
+
+
+## dataPlatform
+
+> Map<String, Object> dataPlatform(platform)
+
+Read Data platform
+
+Look up a platform and its category identifiers. Use the platform filter to list its methods.
+
+### Example
+
+```java
+// Import classes:
+import io.farlook.ApiClient;
+import io.farlook.ApiException;
+import io.farlook.Configuration;
+import io.farlook.auth.*;
+import io.farlook.models.*;
+import io.farlook.api.FarlookApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://farlook.invalid");
+
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        FarlookApi apiInstance = new FarlookApi(defaultClient);
+        String platform = "platform_example"; // String | Platform identifier.
+        try {
+            Map<String, Object> result = apiInstance.dataPlatform(platform);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling FarlookApi#dataPlatform");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**| Platform identifier. | |
+
+### Return type
+
+**Map&lt;String, Object&gt;**
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing, invalid, expired or revoked API key |  -  |
+| **403** | Insufficient scope |  -  |
+| **404** | Resource not found in this workspace |  -  |
+| **409** | Idempotency conflict |  -  |
+| **402** | Insufficient credits |  -  |
+| **429** | Workspace request or active-job limit exceeded; retry after Retry-After seconds |  -  |
+| **500** | Request failed |  -  |
+| **502** | Upstream service failed |  -  |
+| **503** | Service not configured or temporarily unavailable; no work accepted |  -  |
+
+## dataPlatformWithHttpInfo
+
+> ApiResponse<Map<String, Object>> dataPlatform dataPlatformWithHttpInfo(platform)
+
+Read Data platform
+
+Look up a platform and its category identifiers. Use the platform filter to list its methods.
+
+### Example
+
+```java
+// Import classes:
+import io.farlook.ApiClient;
+import io.farlook.ApiException;
+import io.farlook.ApiResponse;
+import io.farlook.Configuration;
+import io.farlook.auth.*;
+import io.farlook.models.*;
+import io.farlook.api.FarlookApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://farlook.invalid");
+
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        FarlookApi apiInstance = new FarlookApi(defaultClient);
+        String platform = "platform_example"; // String | Platform identifier.
+        try {
+            ApiResponse<Map<String, Object>> response = apiInstance.dataPlatformWithHttpInfo(platform);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling FarlookApi#dataPlatform");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**| Platform identifier. | |
+
+### Return type
+
+ApiResponse<**Map&lt;String, Object&gt;**>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing, invalid, expired or revoked API key |  -  |
+| **403** | Insufficient scope |  -  |
+| **404** | Resource not found in this workspace |  -  |
+| **409** | Idempotency conflict |  -  |
+| **402** | Insufficient credits |  -  |
+| **429** | Workspace request or active-job limit exceeded; retry after Retry-After seconds |  -  |
+| **500** | Request failed |  -  |
+| **502** | Upstream service failed |  -  |
+| **503** | Service not configured or temporarily unavailable; no work accepted |  -  |
+
+
+## dataPlatforms
+
+> Map<String, Object> dataPlatforms(category, platform, q, limit, cursor)
+
+Read Data platforms
+
+Find platforms by name or identifier.
+
+### Example
+
+```java
+// Import classes:
+import io.farlook.ApiClient;
+import io.farlook.ApiException;
+import io.farlook.Configuration;
+import io.farlook.auth.*;
+import io.farlook.models.*;
+import io.farlook.api.FarlookApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://farlook.invalid");
+
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        FarlookApi apiInstance = new FarlookApi(defaultClient);
+        String category = "category_example"; // String | Catalog category.
+        String platform = "platform_example"; // String | Catalog platform.
+        String q = "q_example"; // String | Catalog q.
+        Integer limit = 56; // Integer | Catalog limit.
+        String cursor = "cursor_example"; // String | Catalog cursor.
+        try {
+            Map<String, Object> result = apiInstance.dataPlatforms(category, platform, q, limit, cursor);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling FarlookApi#dataPlatforms");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **category** | **String**| Catalog category. | [optional] |
+| **platform** | **String**| Catalog platform. | [optional] |
+| **q** | **String**| Catalog q. | [optional] |
+| **limit** | **Integer**| Catalog limit. | [optional] |
+| **cursor** | **String**| Catalog cursor. | [optional] |
+
+### Return type
+
+**Map&lt;String, Object&gt;**
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing, invalid, expired or revoked API key |  -  |
+| **403** | Insufficient scope |  -  |
+| **404** | Resource not found in this workspace |  -  |
+| **409** | Idempotency conflict |  -  |
+| **402** | Insufficient credits |  -  |
+| **429** | Workspace request or active-job limit exceeded; retry after Retry-After seconds |  -  |
+| **500** | Request failed |  -  |
+| **502** | Upstream service failed |  -  |
+| **503** | Service not configured or temporarily unavailable; no work accepted |  -  |
+
+## dataPlatformsWithHttpInfo
+
+> ApiResponse<Map<String, Object>> dataPlatforms dataPlatformsWithHttpInfo(category, platform, q, limit, cursor)
+
+Read Data platforms
+
+Find platforms by name or identifier.
+
+### Example
+
+```java
+// Import classes:
+import io.farlook.ApiClient;
+import io.farlook.ApiException;
+import io.farlook.ApiResponse;
+import io.farlook.Configuration;
+import io.farlook.auth.*;
+import io.farlook.models.*;
+import io.farlook.api.FarlookApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://farlook.invalid");
+
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        FarlookApi apiInstance = new FarlookApi(defaultClient);
+        String category = "category_example"; // String | Catalog category.
+        String platform = "platform_example"; // String | Catalog platform.
+        String q = "q_example"; // String | Catalog q.
+        Integer limit = 56; // Integer | Catalog limit.
+        String cursor = "cursor_example"; // String | Catalog cursor.
+        try {
+            ApiResponse<Map<String, Object>> response = apiInstance.dataPlatformsWithHttpInfo(category, platform, q, limit, cursor);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling FarlookApi#dataPlatforms");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **category** | **String**| Catalog category. | [optional] |
+| **platform** | **String**| Catalog platform. | [optional] |
+| **q** | **String**| Catalog q. | [optional] |
+| **limit** | **Integer**| Catalog limit. | [optional] |
+| **cursor** | **String**| Catalog cursor. | [optional] |
+
+### Return type
+
+ApiResponse<**Map&lt;String, Object&gt;**>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing, invalid, expired or revoked API key |  -  |
+| **403** | Insufficient scope |  -  |
+| **404** | Resource not found in this workspace |  -  |
+| **409** | Idempotency conflict |  -  |
+| **402** | Insufficient credits |  -  |
+| **429** | Workspace request or active-job limit exceeded; retry after Retry-After seconds |  -  |
+| **500** | Request failed |  -  |
+| **502** | Upstream service failed |  -  |
+| **503** | Service not configured or temporarily unavailable; no work accepted |  -  |
+
+
 ## extract
 
 > Extract200Response extract(extractRequest, idempotencyKey)
@@ -1765,7 +2825,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **limit** | **Integer**| Page size. | [optional] [default to 50] |
 | **cursor** | **String**| Use next_cursor from the previous response. Newest records first. | [optional] |
-| **operation** | **String**| Filter by billed operation. | [optional] [enum: search_basic, search_advanced, extract, map, crawl, research, batch_extract, website_to_markdown, ai_readiness, rewind, contents] |
+| **operation** | **String**| Filter by billed operation. | [optional] [enum: search_basic, search_advanced, extract, map, crawl, research, batch_extract, website_to_markdown, ai_readiness, social, data, rewind, contents] |
 | **statusCode** | **Integer**| Filter by HTTP status. | [optional] |
 
 ### Return type
@@ -1854,7 +2914,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **limit** | **Integer**| Page size. | [optional] [default to 50] |
 | **cursor** | **String**| Use next_cursor from the previous response. Newest records first. | [optional] |
-| **operation** | **String**| Filter by billed operation. | [optional] [enum: search_basic, search_advanced, extract, map, crawl, research, batch_extract, website_to_markdown, ai_readiness, rewind, contents] |
+| **operation** | **String**| Filter by billed operation. | [optional] [enum: search_basic, search_advanced, extract, map, crawl, research, batch_extract, website_to_markdown, ai_readiness, social, data, rewind, contents] |
 | **statusCode** | **Integer**| Filter by HTTP status. | [optional] |
 
 ### Return type
